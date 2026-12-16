@@ -362,7 +362,7 @@ export function resultsTxt(): string {
     "       Consensus code             (core-consensus)   the consensus code of the SHRINCS node",
     "       Node (non-consensus)       (core-node)        the rest of the node: policy, relay, wallet, RPC",
     "       Other software             (auxiliary-apps)   other software around SHRINCS",
-    '     "SHRINCS itself" means the first three together.',
+    '     On the homepage summary, "SHRINCS spec & proofs" is the first area (core-protocol) and "Bitcoin Core / SHRINCSNET" is the next two together (core-consensus + core-node); "SHRINCS itself" means all three together.',
     "",
     "3. READ THE RESULTS. Use whichever of these your tools allow; all are public and need no sign-in.",
     `   a. The review's MCP server (Streamable HTTP, read tools need no token): ${MCP_URL}`,
