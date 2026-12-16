@@ -105,6 +105,10 @@ describe("quotation limits (REQ-314)", () => {
     const restricted = `> ${words(51)}\n>\n${attrA("d".repeat(40))}\n`;
     expect(lintQuotes(restricted, "x.md", pins, quotes).map((i) => i.rule)).toEqual(["quote.too-long"]);
   });
+  it("enforces per-node totals", () => {
+    const one = `> ${words(290)}\n>\n${attrA()}\n\n`;
+    expect(lintQuotes(one.repeat(3), "x.md", pins, quotes).map((i) => i.rule)).toEqual(["quote.node-limit"]);
+  });
   it("applies a pin's licence only to the files in its license_paths (protocol 6.7)", () => {
     const B = "b".repeat(40);
     const scoped = [
@@ -129,10 +133,6 @@ describe("quotation limits (REQ-314)", () => {
     expect(one(noFile)).toMatchObject({ license: "none", className: "restricted" });
     expect(lintQuotes(`> ${words(51)}\n>\n${attr("docs/state.md")}\n`, "x.md", scoped, quotes).map((i) => i.rule)).toEqual(["quote.too-long"]);
     expect(lintQuotes(`> ${words(300)}\n>\n${attr("SHRINCS.md")}\n`, "x.md", scoped, quotes)).toEqual([]);
-  });
-  it("enforces per-node totals", () => {
-    const one = `> ${words(290)}\n>\n${attrA()}\n\n`;
-    expect(lintQuotes(one.repeat(3), "x.md", pins, quotes).map((i) => i.rule)).toEqual(["quote.node-limit"]);
   });
   it("CC BY 4.0 needs Template B and the 50/150 limits", () => {
     const b = `> ${words(40)}\n>\n> Title by A. Author, https://example.org/x at sha, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Used unmodified. This project is not endorsed by the authors.\n`;
